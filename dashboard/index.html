@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>InfraWatch Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        canvas { max-width: 600px; margin-bottom: 40px; }
+    </style>
+</head>
+<body>
+    <h1>InfraWatch Dashboard</h1>
+
+    <canvas id="cpuChart"></canvas>
+    <canvas id="memoryChart"></canvas>
+
+    <script>
+        async function fetchMetrics() {
+            const res = await fetch('http://127.0.0.1:5000/metrics');
+            const data = await res.json();
+            return data;
+        }
+
+        function updateCharts(metrics) {
+            const labels = metrics.map(m => m.hostname);
+            const cpuData = metrics.map(m => m.cpu_load);
+            const memoryData = metrics.map(m => m.memory_used);
+
+            // CPU Chart
+            new Chart(document.getElementById('cpuChart'), {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'CPU Load',
+                        data: cpuData,
+                        backgroundColor: 'rgba(75, 192, 192, 0.6)'
+                    }]
+                },
+            });
+
+            // Memory Chart
+            new Chart(document.getElementById('memoryChart'), {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Memory Used (MB)',
+                        data: memoryData,
+                        backgroundColor: 'rgba(255, 99, 132, 0.6)'
+                    }]
+                },
+            });
+        }
+
+        async function init() {
+            const metrics = await fetchMetrics();
+            updateCharts(metrics);
+        }
+
+        init();
+    </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+/* ===== Global Page Styles ===== */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f2f5;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 40px;
+}
+
+/* ===== Card Layout ===== */
+.card {
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 700px;
+}
+
+/* ===== Charts ===== */
+canvas {
+    max-width: 100%;
+}
+
+/* ===== Uptime Display ===== */
+#uptime {
+    font-size: 1.4em;
+    text-align: center;
+    color: #444;
+    margin-top: 10px;
+}
