@@ -9,4 +9,8 @@ CREATE TABLE system_metrics (
     disk_percent VARCHAR(10),
     uptime VARCHAR(20),
     timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+-- Add timestamp column to the existing table
+ALTER TABLE system_metrics
+ADD COLUMN timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP;
+
 );

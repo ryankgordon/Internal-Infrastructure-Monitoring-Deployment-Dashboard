@@ -3,6 +3,7 @@ import flask
 import os
 import subprocess
 import mysql.connector
+import time 
 
 def get_cpu_load():
     with open("/proc/loadavg", "r") as file:
@@ -91,4 +92,6 @@ def get_uptime():
     return f"{days}d {hours % 24}h {minutes % 60}m"
 
 if __name__ == "__main__":
-    main()
+    while True:
+        main()
+        time.sleep(10)
